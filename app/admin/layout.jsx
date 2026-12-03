@@ -1,8 +1,16 @@
 import Link from "next/link";
+import { Poppins } from "next/font/google";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
 
 export default function MyAccountLayout({ children }) {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className={poppins.className}>
       <div className="mx-auto flex max-w-7xl gap-8 px-4 py-10">
 
         {/* Sidebar */}
@@ -10,6 +18,16 @@ export default function MyAccountLayout({ children }) {
           <div className="rounded-xl border bg-white p-5 shadow-sm">
 
             {/* User */}
+            <Link href="/my-account" className="flex items-center gap-4">
+              <div className="h-10 w-10 overflow-hidden rounded-full bg-gray-100">
+                <svg
+                  className="h-full w-full text-gray-300"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              </div></Link>
             <div className="mb-6 border-b pb-5">
               <h2 className="text-lg font-semibold">
                 My Account
