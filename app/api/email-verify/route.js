@@ -9,8 +9,6 @@ import sessionModel from "@/models/session.model";
 
 export async function POST(req) {
   const cookieStore = await cookies();
-
-
   try {
     await connectDB();
 
@@ -82,7 +80,7 @@ export async function POST(req) {
         path: "/",
       });
 
-      const user = await User.findByIdAndUpdate(otpDoc.user, { verified: true }, { new: true });
+      const user = await User.findByIdAndUpdate(otpDoc.user, { verified: true });
     }
 
     return NextResponse.json(
