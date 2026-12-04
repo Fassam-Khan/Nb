@@ -5,6 +5,7 @@ import User from "@/models/User";
 import { redirect } from "next/navigation";
 import { getAuthenticatedUser } from "@/lib/auth";
 import Link from "next/link";
+import ReduxProvider from "@/app/redux/Provider";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
@@ -24,12 +25,12 @@ export default async function MyAccount({ children }) {
 
     const user = await getAuthenticatedUser();
 
-    console.log(user)
 
     if (!user) {
         redirect("/authentication");
     }
     return (
+        <ReduxProvider>
         <div
             className={geistSans.className}
         >
@@ -68,5 +69,6 @@ export default async function MyAccount({ children }) {
 
             </div>
         </div>
+        </ReduxProvider>
     );
 }

@@ -13,14 +13,14 @@ const page = () => {
       <Login />
 
       {/* Privacy Policy */}
-                      <div>
-                          <Link
-                              href="/"
-                              className="text-sm text-muted-foreground"
-                          >
-                              Privacy Policy
-                          </Link>
-                      </div>
+      <div>
+        <Link
+          href="/"
+          className="text-sm text-muted-foreground"
+        >
+          Privacy Policy
+        </Link>
+      </div>
 
     </div>
   )

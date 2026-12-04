@@ -1,7 +1,30 @@
+"use client"
 import { ArrowBigRight, Mail, MapPin } from 'lucide-react'
+import { SubscribeToggle } from '@/components/my-account/SubscribeToggle'
 import React from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { useEffect } from 'react'
+import { getUser } from '@/app/redux/features/authSlice'
 
 const page = () => {
+
+    const dispatch = useDispatch()
+
+    const { user, loading } = useSelector(
+        (state) => state.auth
+    )
+    useEffect(() => {
+        dispatch(getUser());
+    }, [dispatch]);
+
+    if (loading) {
+        return <h1>Loading...</h1>
+    }
+
+    if (!user) {
+        return <h1>Please Login</h1>
+    }
+
 
     const addresses = [
         {
@@ -12,12 +35,14 @@ const page = () => {
     ]
     return (
         <div>
-            <div className=" border bg-white p-8 ">
+            <div className=" border bg-white md:p-8 ">
 
                 {/* firs div  */}
                 <div className='flex justify-between items-center mb-4'>
                     <div>
-                        <p className='text-sm font-semibold'>Muhammad Fassam</p>
+                        <p className='text-sm font-semibold'>
+                            {user.username || "User"}
+                        </p>
                     </div>
                     <div>
                         <button className='cursor-pointer text-blue-500 flex justify-center items-center border rounded-md px-2 py-1'>Edit</button>
@@ -28,7 +53,7 @@ const page = () => {
 
                 <div className='flex justify-between shadow-xl rounded-md px-2 py-2 border items-center'>
                     <p className='text-gray-300 '>Email</p>
-                    <p className='text-gray-700 '>muhammadfassam@example.com</p>
+                    <p className='text-gray-700 '>{user.email}</p>
                 </div>
 
                 {/* Address  */}
@@ -42,15 +67,23 @@ const page = () => {
                     </div>
                 </div>
 
+
                 <div className='flex  gap-6 shadow-xl rounded-md px-2 py-2 border items-center'>
                     <div className='w-8 h-8 rounded-md gap-2 bg-gray-300 flex justify-center items-center'>
                         <MapPin className='w-4 h-4' />
 
                     </div>
                     <div className='text-sm w-full'>
-                        <p>Muhammad Fassam</p>
+                        {user.addresses && (
+                            <>
+                               <p>Muhammad Fassam</p>
                         <p>Khuddad Colony c265</p>
                         <p>Karachi</p>
+                        </>
+
+                        )}
+                        <p>No Address Found</p>
+
                     </div>
                     <div>
                         <button>
@@ -73,15 +106,16 @@ const page = () => {
 
                 <div className='flex  gap-6 shadow-xl rounded-md px-2 py-2 border items-center'>
                     <div className='w-8 h-8 rounded-md gap-2 bg-gray-300 flex justify-center items-center'>
-                        <Mail className='w-4 h-4'/>
+                        <Mail className='w-4 h-4' />
 
                     </div>
                     <div className='text-sm w-full'>
                         <p>Email</p>
                     </div>
                     <div>
-                        <button>
-                            <ArrowBigRight/>
+                        <button className="cursor-pointer">
+                            <SubscribeToggle />
+
                         </button>
                     </div>
 
