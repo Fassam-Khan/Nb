@@ -124,7 +124,6 @@ const page = () => {
                                 <div>
                                     <button>
                                         <EditAddress address={e} onSuccess={getAddress}/>
-                                        <ArrowBigRight />
                                     </button>
                                 </div>
 

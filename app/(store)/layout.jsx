@@ -1,4 +1,4 @@
-import ReduxProvider from "@/redux/Provider";
+import ReduxProvider from "../redux/Provider";
 
 export default function FrontLayout({ children }) {
 
