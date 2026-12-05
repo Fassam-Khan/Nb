@@ -46,10 +46,10 @@ export function InputOTPDemo({ email }) {
   }
 
   useEffect(() => {
-    if (!email) {
-      router.push("/authentication")
-      return
-    }
+    // if (!email) {
+    //   router.push("/authentication")
+    //   return
+    // }
 
     if (otp.length === 6 && !loading) {
       verifyOtp(otp)
