@@ -1,11 +1,11 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
-import User from "@/models/User";
 import { redirect } from "next/navigation";
 import { getAuthenticatedUser } from "@/lib/auth";
 import Link from "next/link";
 import ReduxProvider from "@/app/redux/Provider";
+import { ToastContainer } from "react-toastify";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
@@ -69,6 +69,7 @@ export default async function MyAccount({ children }) {
 
             </div>
         </div>
+        <ToastContainer/>
         </ReduxProvider>
     );
 }

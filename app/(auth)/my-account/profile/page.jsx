@@ -3,12 +3,16 @@ import { ArrowBigRight, Mail, MapPin } from 'lucide-react'
 import { SubscribeToggle } from '@/components/my-account/SubscribeToggle'
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { getUser } from '@/app/redux/features/authSlice'
+import { ToastContainer, toast } from 'react-toastify'
+import axios from 'axios'
 
 const page = () => {
 
     const dispatch = useDispatch()
+
+    const [isSubscribe, setisSubscribe] = useState(null)
 
     const { user, loading } = useSelector(
         (state) => state.auth
@@ -16,6 +20,19 @@ const page = () => {
     useEffect(() => {
         dispatch(getUser());
     }, [dispatch]);
+
+    useEffect(() => {
+        if (user) {
+            setisSubscribe(user.isSubscribe)
+            dispatch(getUser)
+        }
+    }, [user, isSubscribe])
+
+    console.log(isSubscribe)
+
+   
+
+
 
     if (loading) {
         return <h1>Loading...</h1>
@@ -26,13 +43,9 @@ const page = () => {
     }
 
 
-    const addresses = [
-        {
-            name: "fassam",
-            address: "kuddad colony c265",
-            city: "Karachi"
-        }
-    ]
+
+
+
     return (
         <div>
             <div className=" border bg-white md:p-8 ">
@@ -76,10 +89,10 @@ const page = () => {
                     <div className='text-sm w-full'>
                         {user.addresses && (
                             <>
-                               <p>Muhammad Fassam</p>
-                        <p>Khuddad Colony c265</p>
-                        <p>Karachi</p>
-                        </>
+                                <p>Muhammad Fassam</p>
+                                <p>Khuddad Colony c265</p>
+                                <p>Karachi</p>
+                            </>
 
                         )}
                         <p>No Address Found</p>
@@ -113,10 +126,8 @@ const page = () => {
                         <p>Email</p>
                     </div>
                     <div>
-                        <button className="cursor-pointer">
-                            <SubscribeToggle />
-
-                        </button>
+                        <SubscribeToggle user={user}
+                        />
                     </div>
 
                 </div>
