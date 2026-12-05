@@ -13,7 +13,6 @@ export async function POST(req) {
     await connectDB();
 
     const { otp, email } = await req.json();
-    console.log(otp)
 
     if (!otp || !email) {
       return NextResponse.json(
