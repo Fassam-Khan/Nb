@@ -47,7 +47,7 @@ const Login = () => {
 
             // Already logged in? Seedha my-account par bhej dein
             if (data.data.loggedIn) {
-                router.push(data.data.redirectTo)
+                router.push('/my-account')
                 return
             }
 
